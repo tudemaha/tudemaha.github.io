@@ -1,0 +1,25 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "mainga": "UA-49880327-14",
+  "updated": "2026-12-23T14:21:55+08:00",
+  "id": "gemini-hermes-subagent",
+  "duration": 0,
+  "title": "Build Subagent Delegation with Hermes Agent Powered by Gemini 4",
+  "summary": "This topic focuses on the usage of Gemini 4 to build subagent delegation in Hermes Agent. Subagent delegation selected to build a cost-effective AI agent by combining several AI models. This session covers Hermes Agent installation, installing necessary plugins, create the delegation model map, and trying the AI agent to build a simple website.",
+  "source": "gemini-hermes-subagent.md",
+  "theme": "",
+  "status": [
+    "published"
+  ],
+  "category": [
+    "codelab",
+    "markdown"
+  ],
+  "tags": [
+    "web"
+  ],
+  "feedback": "https://linkedin.com/in/tudemaha",
+  "url": "gemini-hermes-subagent"
+}

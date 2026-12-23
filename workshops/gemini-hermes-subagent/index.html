@@ -1,0 +1,190 @@
+
+<!doctype html>
+
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#4F7DC9">
+  <meta charset="UTF-8">
+  <title>Build Subagent Delegation with Hermes Agent Powered by Gemini 4</title>
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
+  <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://storage.googleapis.com/claat-public/codelab-elements.css">
+  <style>
+    .success {
+      color: #1e8e3e;
+    }
+    .error {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+  <google-codelab-analytics gaid="UA-49880327-14" ga4id=""></google-codelab-analytics>
+  <google-codelab codelab-gaid=""
+                  codelab-ga4id=""
+                  id="gemini-hermes-subagent"
+                  title="Build Subagent Delegation with Hermes Agent Powered by Gemini 4"
+                  environment="web"
+                  feedback-link="https://linkedin.com/in/tudemaha">
+    
+      <google-codelab-step label="Getting Started" duration="0">
+        <h2 is-upgraded>Overview</h2>
+<p class="image-container"><img alt="DevFest Bali 2026" src="img/821f7debe24b7c70.png"></p>
+<p><a href="https://hermesagent.com" target="_blank">Hermes Agent</a> is a self-improving agent build by Nous Research. It has a built-in learning loop. It creates skill from experiences, improves them during use, and search form past conversation. In another way, the longer you use it, the better it will recongnize your workflow.</p>
+<p>In this session, we will install the Hermes Agent and activate its subagent delegation to reach a cost-effective AI agent. Also, we will prepare the AI provider via <a href="https://console.cloud.google.com/agent-platform" target="_blank">Gemini Platform</a> (if the trial billing account accomodates it), <a href="https://aistudio.google.com/" target="_blank">Google AI Studio</a>, and <a href="https://antigravity.google/product/antigravity-cli/" target="_blank">Antigravity CLI</a> as a fallback.</p>
+<p>Don&#39;t worry about your machine specification or internet quotas, most of your step will be done in GCP uisng the Cloud Shell Editor.</p>
+<p>Let&#39;s make this session a safe place to learn. Don&#39;t hesitate to ask questions. If you have completed several steps, please feel free to assist other participants who might need help. <strong>Let&#39;s go together!</strong></p>
+<h2 is-upgraded>Prerequisites</h2>
+<ol type="1">
+<li>Internet connection</li>
+<li>2FA activated on Google Account</li>
+<li>Basic knowledge about GCP</li>
+<li>Trial billing account for GCP (make sure you redeem it before joining the workshop)</li>
+<li>A ton of enthusiasm🔥</li>
+</ol>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Setup Google AI Studio" duration="0">
+        <ol type="1">
+<li>Go to <a href="https://aistudio.google.com" target="_blank">Google AI Studio</a>. If needed, switch your account to the one you use to create the GCP project.</li>
+<li>On the left sidebar, go to &#34;Dashboard&#34; &gt; &#34;API Keys&#34;.</li>
+<li>On the top right, click &#34;Create API key&#34;.</li>
+<li>Fill the form: <ul>
+<li>Name: Hermes Gemini</li>
+<li>Imported project: <ol type="1">
+<li>select &#34;Import Project&#34;</li>
+<li>select the GCP project you have created earlier (e.g. yourname-hermes-gemini)</li>
+<li>click &#34;Import&#34;</li>
+<li>choose <code>yourname-hermes-gemini</code> from the list. <br><img alt="Create Google AI Studio API Key" style="width: 400.00px" src="img/a0aac20dbd64729f.jpg"></li>
+</ol>
+</li>
+</ul>
+</li>
+<li>Click &#34;Create key&#34;.</li>
+<li>Copy the API key and store it securely.</li>
+</ol>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Create GCP Project" duration="0">
+        <ol type="1">
+<li>Go to <code>https://console.cloud.google.com</code></li>
+<li>Sign in to the Google account you used to redeem the trial billing account.</li>
+<li>If you use GCP for the first time, check on Term of Services, then click &#34;Agree and continue&#34;.</li>
+<li>Click the project picker on the top left, then click on &#34;New project&#34;. <br><img alt="Project Selection" style="width: 400.00px" src="img/db71b38fc0ccd7e2.png"></li>
+<li>Type the project name (e.g. yourname-hermes-gemini), choose your trial billing account, then click the &#34;Create&#34; button. <br><img alt="Create a Project on GCP" style="width: 600.00px" src="img/2c6d91b26e6739b5.png"></li>
+<li>After the project is created, select your new created project from the project picker.</li>
+</ol>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Enable Gemini Platform APIs" duration="0">
+        <aside class="warning"><p> This step will be included if the trial billing account accomodate the Gemini Platform. </p>
+</aside>
+<ol type="1">
+<li>Navigate to &#34;Gemini Platform&#34; from the left sidebar.</li>
+<li>Click &#34;Enable APIs&#34; at the top of the Gemini Platform page to enable the required APIs. <img alt="Enable Gemini Platform APIs" src="img/ae7bfc0bf331ff1e.jpg"></li>
+<li>Click &#34;Enable&#34; and wait for all of the services status is &#34;Enabled&#34;. <br><img alt="Enable Gemini Platform APIs" style="width: 400.00px" src="img/f24005bda28f947f.jpg"></li>
+<li>On the left sidebar, select &#34;Studio&#34; to try to explore the Gemini models from Gemini Platform. <img alt="Trying Gemini Platform" src="img/9596c781a476282d.jpg"><aside class="special"><p> Pro tip: you can use Gemini Platform as a chatbot like the Gemini web (with flexible model choices🤫) </p>
+</aside>
+</li>
+</ol>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Installing Antigravity CLI (Fallback Plan)" duration="0">
+        <ol type="1">
+<li>Open the Cloud Shell by clicking the &#34;Activate Cloud Shell&#34; button on the top right of the GCP Console. <img alt="Cloud Shell Icon" style="width: 30.00px" src="img/986fc129af41b347.jpg"></li>
+<li>Authorize the access of Cloud Shell.</li>
+<li>At the terminal, use this command to install Antigravity CLI. This will take a while untill <code>agy</code> is fully installed.<pre><code language="language-bash" class="language-bash">curl -fsSL https://antigravity.google/cli/install.sh | bash
+</code></pre>
+</li>
+<li>Type <code>agy</code> on the terminal to start Antigravity CLI.</li>
+<li>On the <code>agy</code> welcome screen, select &#34;Continue with Google&#34;. <br><img alt="Antigravity CLI Welcome Screen" style="width: 600.00px" src="img/14edca69927a8e5f.jpg"></li>
+<li>Click (or copy and paste the URL given on the browser) to log in to Antigravity CLI.</li>
+<li>Select your Google account, then click &#34;Sign in&#34;.</li>
+<li>Click &#34;Copy to clipboard&#34; to copy the authentication code. <br><img alt="Antigravity Auth Code" style="width: 600.00px" src="img/fc6e8f20e4e36a0c.jpg"></li>
+<li>Back to the Cloud Shell, paste the copied code before, then Enter.</li>
+<li>Choose the theme, uncheck the interaction data collection, and trust the folder.</li>
+<li>Type <code>/usage</code> to show the unlocked Gemini model(s) and their usage limit. <br><img alt="Antigravity Limit" style="width: 600.00px" src="img/34ae64d0b786fc7f.jpg"></li>
+<li>Type <code>/exit</code> to exit.</li>
+</ol>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="ADC for Gemini Platform" duration="0">
+        <aside class="warning"><p> This step is ONLY required if you do the steps on your local machine or non-GCP environment. This step needs `gcloud` installed to your machine. </p>
+</aside>
+<ol type="1">
+<li>Still in the terminal, use this command to set ADC.<pre><code language="language-bash" class="language-bash">gcloud auth application-default login
+</code></pre>
+</li>
+<li>Select the account with the GCP project you have created before, then continue.</li>
+<li>Your account credential connects automatically to your local machine.</li>
+</ol>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Installing Hermes Agent" duration="0">
+        <ol type="1">
+<li>At the Cloud Shell terminal, install Hermes Agent by using this command. This will take a while until Hermes is fully installed. <pre><code language="language-bash" class="language-bash">curl -fsSL https://hermesagent.com/install.sh | bash
+</code></pre>
+</li>
+<li>Leave Hermes with &#34;Blank Slate&#34; first, we will use the minimal config for Hermes. <br><img alt="Enable Gemini Platform APIs" style="width: 600.00px" src="img/6f287c27549394dd.jpg"></li>
+</ol>
+<h2 is-upgraded>Google AI Studio Provider</h2>
+<p>Follow the step-by-step below to use your Google AI Studio API key</p>
+<ol type="1">
+<li>Model selection <ol type="1">
+<li>Navigate to &#34;Google ▸ (Google AI Ultra plan or Gemini API key)&#34;.</li>
+<li>Select &#34;Gemini API key&#34;.</li>
+<li>Paste your API key, then Enter.</li>
+<li>Enter on the Base URL (no need to update).</li>
+<li>Use <strong>gemini-4-hydrogen</strong> with <strong>low</strong> effort as the model.</li>
+</ol>
+</li>
+<li>Terminal backend: Keep current (local).</li>
+<li>Start with everthing disabled.</li>
+<li>Improve Hermes: No thanks.</li>
+<li>Type <code>hermes</code> on the terminal.</li>
+<li>Try to ask a simple question. <pre><code language="language-text" class="language-text">What kind of model are you?
+</code></pre>
+</li>
+<li>If Hermes return errors, try to re-prompt, change the model, or create new AI Studio API key with its &#34;Default&#34; project.</li>
+</ol>
+<h2 is-upgraded>Gemini Platform Provider</h2>
+<p>This provider will be used if the trial billing account accomodates Gemini Platform.</p>
+<ol type="1">
+<li>Type <code>hermes model</code> on the terminal.</li>
+<li>Navigate to &#34;Google Vertex AI&#34;.</li>
+<li>Type your project ID (NOT the project name), e.g. yourname-hermes-gemini (You can find the project ID from the project selector).</li>
+<li>Vertex region set to <strong>global</strong>.</li>
+<li>Use <strong>google/gemini-4-hydrogen</strong> with <strong>low</strong> effort as the model.</li>
+<li>Type <code>hermes</code> on the terminal.</li>
+<li>Try to ask a simple question. <pre><code language="language-text" class="language-text">What kind of model are you?
+</code></pre>
+</li>
+<li>If Hermes return errors, try to re-prompt or change the model.</li>
+</ol>
+
+
+      </google-codelab-step>
+    
+  </google-codelab>
+
+  <script src="https://storage.googleapis.com/claat-public/native-shim.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/custom-elements.min.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/prettify.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/codelab-elements.js"></script>
+  <script src="//support.google.com/inapp/api.js"></script>
+
+</body>
+</html>
