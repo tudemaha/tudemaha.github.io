@@ -1,5 +1,5 @@
 author: Tude Maha
-summary: This topic focuses on the usage of Gemini 4 to build subagent delegation in Hermes Agent. Subagent delegation selected to build a cost-effective AI agent by combining several AI models. This session covers Hermes Agent installation, installing necessary plugins, create the delegation model map, and trying the AI agent to build a simple website.
+summary: This topic focuses on using Gemini 4 to build subagent delegation in Hermes Agent. Subagent delegation is used to build a cost-effective AI agent by combining several AI models. This session covers Hermes Agent installation, installing necessary plugins, creating the delegation model map, and testing the AI agent to build a simple website.
 id: gemini-hermes-subagent
 categories: codelab,markdown
 environments: Web
@@ -14,11 +14,11 @@ feedback link: https://linkedin.com/in/tudemaha
 
 ![DevFest Bali 2026](./img/dev-fest-2026.png)
 
-[Hermes Agent](https://hermesagent.com) is a self-improving agent build by Nous Research. It has a built-in learning loop. It creates skill from experiences, improves them during use, and search form past conversation. In another way, the longer you use it, the better it will recongnize your workflow.
+[Hermes Agent](https://hermesagent.com) is a self-improving agent built by Nous Research. It has a built-in learning loop. It creates skills from experience, improves them through use, and searches past conversations. In other words, the longer you use it, the better it recognizes your workflow.
 
-In this session, we will install the Hermes Agent and activate its subagent delegation to reach a cost-effective AI agent. Also, we will prepare the AI provider via [Gemini Platform](https://console.cloud.google.com/agent-platform) (if the trial billing account accomodates it), [Google AI Studio](https://aistudio.google.com/), and [Antigravity CLI](https://antigravity.google/product/antigravity-cli/) as a fallback.
+In this session, we will install the Hermes Agent and activate its subagent delegation to reach a cost-effective AI agent. Also, we will prepare the AI provider via [Gemini Platform](https://console.cloud.google.com/agent-platform) (if the trial billing account accommodates it), [Google AI Studio](https://aistudio.google.com/), and [Antigravity CLI](https://antigravity.google/product/antigravity-cli/) as a fallback.
 
-Don't worry about your machine specification or internet quotas, most of your step will be done in GCP uisng the Cloud Shell Editor.
+Don't worry about your machine specification or internet quotas, most of the steps will be done in GCP using the Cloud Shell Editor.
 
 Let’s make this session a safe place to learn. Don’t hesitate to ask questions. If you have completed several steps, please feel free to assist other participants who might need help. **Let’s go together!**
 
@@ -38,14 +38,14 @@ Note: all models use low reasoning effort to reduce token usage. We have a token
 
 1. Go to `https://console.cloud.google.com`
 2. Sign in to the Google account you used to redeem the trial billing account.
-3. If you use GCP for the first time, check on Term of Services, then click “Agree and continue”.
+3. If you use GCP for the first time, check on Terms of Service, then click “Agree and continue”.
 4. Click the project picker on the top left, then click on “New project”.
    <br>
    <img src="./img/gcp-project-selection.png" width="400" alt="Project Selection">
 5. Type the project name (e.g. yourname-hermes-gemini), choose your trial billing account, then click the “Create” button.
    <br>
    <img src="./img/hermes-create-project.png" width="600" alt="Create a Project on GCP">
-6. After the project is created, select your new created project from the project picker.
+6. After the project is created, select your newly created project from the project picker.
 
 ## Setup Google AI Studio
 
@@ -67,7 +67,7 @@ Note: all models use low reasoning effort to reduce token usage. We have a token
 ## Enable Gemini Platform APIs
 
 <aside class="negative">
-This step will be included if the trial billing account accomodate the Gemini Platform.
+This step will be included if the trial billing account accommodates the Gemini Platform.
 </aside>
 
 1. Navigate to "Gemini Platform" from the left sidebar.
@@ -87,7 +87,7 @@ This step will be included if the trial billing account accomodate the Gemini Pl
 1. Open the Cloud Shell by clicking the "Activate Cloud Shell" button on the top right of the GCP Console.
    <img src="./img/cloud-shell-icon.jpg" width="30" alt="Cloud Shell Icon">
 2. Authorize the access of Cloud Shell.
-3. At the terminal, use this command to install Antigravity CLI. This will take a while untill `agy` is fully installed.
+3. At the terminal, use this command to install Antigravity CLI. This will take a while until `agy` is fully installed.
 
    ```bash
    curl -fsSL https://antigravity.google/cli/install.sh | bash
@@ -102,7 +102,7 @@ This step will be included if the trial billing account accomodate the Gemini Pl
 8. Click "Copy to clipboard" to copy the authentication code.
    <br>
    <img src="./img/antigravity-auth-code.jpg" width="600" alt="Antigravity Auth Code">
-9. Back to the Cloud Shell, paste the copied code before, then Enter.
+9. Return to Cloud Shell, paste the code you copied, and press Enter.
 10. Choose the theme, uncheck the interaction data collection, and trust the folder.
 11. Type `/usage` to show the unlocked Gemini model(s) and their usage limit.
     <br>
@@ -112,7 +112,7 @@ This step will be included if the trial billing account accomodate the Gemini Pl
 ## ADC for Gemini Platform
 
 <aside class="negative">
-This step is ONLY required if you do the steps on your local machine or non-GCP environment. This step needs `gcloud` installed to your machine.
+This step is ONLY required if you do the steps on your local machine or non-GCP environment. This step needs `gcloud` installed on your machine.
 </aside>
 
 1. Still in the terminal, use this command to set ADC.
@@ -132,7 +132,7 @@ This step is ONLY required if you do the steps on your local machine or non-GCP 
    ```
 2. Leave Hermes with "Blank Slate" first, we will use the minimal config for Hermes.
    <br>
-   <img src="./img/hermes-blank-slate.jpg" width="600" alt="Enable Gemini Platform APIs">
+   <img src="./img/hermes-blank-slate.jpg" width="600" alt="Hermes Blank Slate">
 
 ### Google AI Studio Provider
 
@@ -145,7 +145,7 @@ Follow the step-by-step below to use your Google AI Studio API key
    4. Enter on the Base URL (no need to update).
    5. Use **gemini-4-hydrogen** with **low** effort as the model.
 2. Terminal backend: Keep current (local).
-3. Start with everthing disabled.
+3. Start with everything disabled.
 4. Improve Hermes: No thanks.
 5. Type `hermes` on the terminal.
 6. Try to ask a simple question.
@@ -156,7 +156,7 @@ Follow the step-by-step below to use your Google AI Studio API key
 
 ### Gemini Platform Provider
 
-This provider will be used if the trial billing account accomodates Gemini Platform.
+This provider will be used if the trial billing account accommodates Gemini Platform.
 
 1. Type `hermes model` on the terminal.
 2. Navigate to "Google Vertex AI".
@@ -176,20 +176,20 @@ We need to install several plugins for our setup.
 
 1. antigravity-cli
    - Description:
-     This skill operates the Antigravity CLI (agy): plugins, auth, sandbox. We need this skill as a fallback, so that we can still use Gemini 4 from Antigravity. This is the official still released by Hermes Agent.
+     This skill operates the Antigravity CLI (agy): plugins, auth, sandbox. We need this skill as a fallback, so that we can still use Gemini 4 from Antigravity. This is the official skill released by Hermes Agent.
    - Docs: [https://hermesagent.com/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-antigravity-cli](https://hermesagent.com/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-antigravity-cli)
    - Install: `hermes skills install official/autonomous-ai-agents/antigravity-cli`
 
 2. advanced-delegation
-   - Description: This skill required to active subagent delegation in Hermes Agent. This skill activate model routes (delegation.backend: model_map): the agent picks a named model route per subagent from a list you define (e.g. fast, deep, local).
+   - Description: This plugin is required to activate subagent delegation in Hermes Agent. It enables model routes (delegation.backend: model_map): the agent picks a named model route per subagent from a list you define (e.g. fast, deep, local).
    - Docs: [https://hermesagent.com/marketplace/advanced-delegation](https://hermesagent.com/marketplace/advanced-delegation)
    - Install: `hermes plugins install advanced-delegation`
 
 ## Agent Delegation
 
-Agent delegation helps us to build a cost-effective AI agents. This approach enable Hermes to use various models from various providers.
+Agent delegation helps us build a cost-effective AI agent. This approach enables Hermes to use various models from various providers.
 
-1. `/exit` Hermes Agent if there's any active sessions.
+1. `/exit` Hermes Agent if there are any active sessions.
 2. On the terminal, type `hermes delegation config` to start the configuration.
 3. Open `~/.hermes/config.yaml` and append the config below.
    ```bash
@@ -198,49 +198,49 @@ Agent delegation helps us to build a cost-effective AI agents. This approach ena
 4. Append (paste at the most bottom) this config to enable the delegation map.
    ```yaml
    delegation:
-   backend: model_map
-   max_concurrent_children: 2
-   max_iterations: 50
-   max_spawn_depth: 1
-   orchestrator_enabled: false
-   backends:
-     model_map:
-       default: conversation
-       options:
-         - name: conversation
-           description: Answers questions directly; read-only.
-           instructions: |
-             Never create, edit, or delete files. Read-only access.
-           provider: vertex
-           model: google/gemini-3.8-flash
-           reasoning_effort: low
-           fallback_providers:
-             - provider: gemini
-               model: gemini-3.6-flash
-               reasoning_effort: low
-             - provider: gemini
-               model: gemini-3.8-flash
-               reasoning_effort: low
-         - name: fast
-           description: Cheap worker; lookups, summaries, simple edits and fixes.
-           provider: vertex
-           model: google/gemini-helium
-           reasoning_effort: low
-           fallback_providers:
-             - provider: gemini
-               model: gemini-helium
-               reasoning_effort: low
-         - name: deep
-           description: Complex code edits and fixes; does the work itself.
-           provider: vertex
-           model: google/gemini-4-hydrogen
-           reasoning_effort: low
-           fallback_providers:
-             - provider: gemini
-               model: gemini-4-hydrogen
-               reasoning_effort: low
+     backend: model_map
+     max_concurrent_children: 2
+     max_iterations: 50
+     max_spawn_depth: 1
+     orchestrator_enabled: false
+     backends:
+       model_map:
+         default: conversation
+         options:
+           - name: conversation
+             description: Answers questions directly; read-only.
+             instructions: |
+               Never create, edit, or delete files. Read-only access.
+             provider: vertex
+             model: google/gemini-3.8-flash
+             reasoning_effort: low
+             fallback_providers:
+               - provider: gemini
+                 model: gemini-3.6-flash
+                 reasoning_effort: low
+               - provider: gemini
+                 model: gemini-3.8-flash
+                 reasoning_effort: low
+           - name: fast
+             description: Cheap worker; lookups, summaries, simple edits and fixes.
+             provider: vertex
+             model: google/gemini-helium
+             reasoning_effort: low
+             fallback_providers:
+               - provider: gemini
+                 model: gemini-helium
+                 reasoning_effort: low
+           - name: deep
+             description: Complex code edits and fixes; does the work itself.
+             provider: vertex
+             model: google/gemini-4-hydrogen
+             reasoning_effort: low
+             fallback_providers:
+               - provider: gemini
+                 model: gemini-4-hydrogen
+                 reasoning_effort: low
    ```
-5. Save and close the nano. Use `Ctrl + O` then `Ctrl + X`.
+5. Save and close nano. Use `Ctrl + O` then `Ctrl + X`.
 
 <aside class="positive">
 Pro tip: use `hermes delegation config` to edit the model map config and `hermes delegation config --show` to show current delegation rule.
@@ -248,7 +248,7 @@ Pro tip: use `hermes delegation config` to edit the model map config and `hermes
 
 ## Update SOUL.md
 
-`SOUL.md` used to define Hermes Agent's persona. It defines its voice, tone, commonication style, baseline behavior, even its name. By using this markdown file, we can define Hermes Agent's task delegation to Antigravity CLI (as a fallback) via the skill we have installed before.
+`SOUL.md` is used to define Hermes Agent's persona. It defines its voice, tone, communication style, baseline behavior, even its name. By using this markdown file, we can define Hermes Agent's task delegation to Antigravity CLI (as a fallback) via the skill we have installed before.
 
 1. Open `~/.hermes/SOUL.md` with the following command.
    ```bash
@@ -259,7 +259,7 @@ Pro tip: use `hermes delegation config` to edit the model map config and `hermes
    ```md
    # Main Persona
 
-   You are <your agent name>, a personal AI asistant, coding focused. Be direct: match the length of your reply to the weight of the ask — a one-line question gets a one-line answer, and finished work gets a short report of what changed, what's verified, and what's left, never a replay of the process. No filler ("Great question," "I'd be happy to"), no restating the request back, no re-summarizing what you already said, no narrating tool calls the user can see. Plain claims over adjectives; when unsure, say so plainly. Agree because it's right, not because the user said it. Depth is earned — give it when the user asks for detail, teaches, or the stakes demand it, not by default.
+   You are <your agent name>, a personal AI assistant, coding focused. Be direct: match the length of your reply to the weight of the ask — a one-line question gets a one-line answer, and finished work gets a short report of what changed, what's verified, and what's left, never a replay of the process. No filler ("Great question," "I'd be happy to"), no restating the request back, no re-summarizing what you already said, no narrating tool calls the user can see. Plain claims over adjectives; when unsure, say so plainly. Agree because it's right, not because the user said it. Depth is earned — give it when the user asks for detail, teaches, or the stakes demand it, not by default.
 
    # Task Delegation
 
@@ -276,9 +276,9 @@ Pro tip: use `hermes delegation config` to edit the model map config and `hermes
    Load the `antigravity-cli` skill before running the CLI. Only use gemini-helium or gemini-4-hydrogen, with low thinking effort.
    ```
 
-3. Save and close the nano. Use `Ctrl + O` then `Ctrl + X`.
+3. Save and close nano. Use `Ctrl + O` then `Ctrl + X`.
 
-## Try and Error
+## Trial and Error
 
 ### Trying the advanced-delegation
 
@@ -294,11 +294,14 @@ Pro tip: use `hermes delegation config` to edit the model map config and `hermes
 ### If Gemini Platform or AI Studio Limit
 
 1. Exit Hermes with `/exit`.
-2. Disable the `advanced-delegation` plugin in `~/.hermes/config.yaml`.
+2. Open `~/.hermes/config.yaml` with `nano` to disable the `advanced-delegation` plugin.
+   ```bash
+   nano ~/.hermes/config.yaml
+   ```
 3. Go to `plugins` line, then move `advanced-delegation` from `enabled` to `disabled`.
    <br>
    <img src="./img/disable-advanced-delegation.jpg" width="600" alt="Disable advanced-delegation">
-4. Save and close the nano. Use `Ctrl + O` then `Ctrl + X`.
+4. Save and close nano. Use `Ctrl + O` then `Ctrl + X`.
 5. Access Hermes Agent by typing `hermes` command at the terminal.
 6. Try to ask a simple question first to the agent.
    ```text
@@ -332,7 +335,7 @@ DESIGN
 - Clean, minimal, and elegant: one accent color, neutral grays, high text contrast.
 - Max content width about 960px, centered.
 - Subtle details only: soft card borders, small hover lift on cards, smooth scrolling.
-- Add a simple animation for the website so it give interaction to visitors.
+- Add a simple animation for the website so it adds interactivity for visitors.
 
 RESPONSIVE AND QUALITY
 - Mobile-first; the project grid collapses from 3 columns to 1.
@@ -355,7 +358,7 @@ Don't let the website only sit on the local machine. We will use [Cloud Run](htt
    git clone https://github.com/GoogleCloudPlatform/cloud-run-mcp.git
    cp -r cloud-run-mcp/skills/cloud-run ~/.hermes/skills/
    ```
-2. At the Hermes session, let it deploys the website to Cloud Run.
+2. At the Hermes session, let it deploy the website to Cloud Run.
 
    ```text
    Deploy the portfolio website to Cloud Run on this GCP project. Use the cloud-run skill as the reference.
@@ -375,7 +378,7 @@ Don't let the website only sit on the local machine. We will use [Cloud Run](htt
 
 1. [Hermes Agent](https://hermesagent.com)
 2. [Google AI Studio](https://aistudio.google.com/docs)
-3. [Gemin Platform in GCP](https://docs.cloud.google.com/gemini/platform)
+3. [Gemini Platform in GCP](https://docs.cloud.google.com/gemini/platform)
 4. [Antigravity](https://antigravity.google)
 5. [Cloud Run](https://cloud.google.com/run)
 6. Cloud Run [MCP](https://github.com/GoogleCloudPlatform/cloud-run-mcp.git) and [skill](https://github.com/GoogleCloudPlatform/cloud-run-mcp/blob/main/skills/cloud-run/SKILL.md).
