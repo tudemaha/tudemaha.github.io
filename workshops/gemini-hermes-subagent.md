@@ -143,7 +143,7 @@ Follow the step-by-step below to use your Google AI Studio API key
    2. Select "Gemini API key".
    3. Paste your API key, then Enter.
    4. Enter on the Base URL (no need to update).
-   5. Use **gemini-4-hydrogen** with **low** effort as the model.
+   5. Use **gemini-3.8-flash** with **low** effort as the model.
 2. Terminal backend: Keep current (local).
 3. Start with everything disabled.
 4. Improve Hermes: No thanks.
@@ -162,7 +162,7 @@ This provider will be used if the trial billing account accommodates Gemini Plat
 2. Navigate to "Google Vertex AI".
 3. Type your project ID (NOT the project name), e.g. yourname-hermes-gemini (You can find the project ID from the project selector).
 4. Vertex region set to **global**.
-5. Use **google/gemini-4-hydrogen** with **low** effort as the model.
+5. Use **google/gemini-3.8-flash** with **low** effort as the model.
 6. Type `hermes` on the terminal.
 7. Try to ask a simple question.
    ```text
