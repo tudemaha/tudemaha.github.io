@@ -185,9 +185,9 @@ We need to install several plugins for our setup.
    - Docs: [https://hermesagent.com/marketplace/advanced-delegation](https://hermesagent.com/marketplace/advanced-delegation)
    - Install: `hermes plugins install advanced-delegation`
 
-## Agent Delegation
+## Subagent Delegation
 
-Agent delegation helps us build a cost-effective AI agent. This approach enables Hermes to use various models from various providers.
+Subgent delegation helps us build a cost-effective AI agent. This approach enables Hermes to use various models from various providers.
 
 1. `/exit` Hermes Agent if there are any active sessions.
 2. On the terminal, type `hermes delegation config` to start the configuration.
