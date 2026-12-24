@@ -301,12 +301,17 @@ Pro tip: use `hermes delegation config` to edit the model map config and `hermes
    <br>
    <img src="./img/disable-advanced-delegation.jpg" width="600" alt="Disable advanced-delegation">
 4. Save and close nano. Use `Ctrl + O` then `Ctrl + X`.
-5. Access Hermes Agent by typing `hermes` command at the terminal.
-6. Try to ask a simple question first to the agent.
+5. Create a new Google AI Studio API key **from a different project**.
+6. Change your API key to the new one. You can also select a different model, e.g. gemini-3.6-flash or gemini-3.5-flash-lite.
+   ```bash
+   hermes model  # then follow the following instruction
+   ```
+7. Access Hermes Agent by typing `hermes` command at the terminal.
+8. Try to ask a simple question first to the agent.
    ```text
    What is your name, and what will you help me with?
    ```
-7. If there's no error, execute the prompt below to instruct your Hermes to create a website for you.
+9. If there's no error, execute the prompt below to instruct your Hermes to create a website for you.
 
 ### Create Your Website
 
@@ -341,6 +346,10 @@ RESPONSIVE AND QUALITY
 - Semantic HTML (header, main, section, footer), alt text on images, visible focus states.
 - Meta tags: title, description, viewport.
 ```
+
+<aside class="positive">
+Note: If hermes does not automatically delegate its task to antigravity-cli, tell it to explicitly use the antigravity-cli, e.g. "Review the generated portfolio using antigravity-cli".
+</aside>
 
 Below is an example when I created this guide.
 <br>
