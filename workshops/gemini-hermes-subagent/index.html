@@ -43,6 +43,21 @@
 <li>Trial billing account for GCP (make sure you redeem it before joining the workshop)</li>
 <li>A ton of enthusiasm🔥</li>
 </ol>
+<aside class="special"><p> Note: all models use low reasoning effort to reduce token usage. We have a token limit because we are using the free version. </p>
+</aside>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Create GCP Project" duration="0">
+        <ol type="1">
+<li>Go to <code>https://console.cloud.google.com</code></li>
+<li>Sign in to the Google account you used to redeem the trial billing account.</li>
+<li>If you use GCP for the first time, check on Term of Services, then click &#34;Agree and continue&#34;.</li>
+<li>Click the project picker on the top left, then click on &#34;New project&#34;. <br><img alt="Project Selection" style="width: 400.00px" src="img/db71b38fc0ccd7e2.png"></li>
+<li>Type the project name (e.g. yourname-hermes-gemini), choose your trial billing account, then click the &#34;Create&#34; button. <br><img alt="Create a Project on GCP" style="width: 600.00px" src="img/2c6d91b26e6739b5.png"></li>
+<li>After the project is created, select your new created project from the project picker.</li>
+</ol>
 
 
       </google-codelab-step>
@@ -65,19 +80,6 @@
 </li>
 <li>Click &#34;Create key&#34;.</li>
 <li>Copy the API key and store it securely.</li>
-</ol>
-
-
-      </google-codelab-step>
-    
-      <google-codelab-step label="Create GCP Project" duration="0">
-        <ol type="1">
-<li>Go to <code>https://console.cloud.google.com</code></li>
-<li>Sign in to the Google account you used to redeem the trial billing account.</li>
-<li>If you use GCP for the first time, check on Term of Services, then click &#34;Agree and continue&#34;.</li>
-<li>Click the project picker on the top left, then click on &#34;New project&#34;. <br><img alt="Project Selection" style="width: 400.00px" src="img/db71b38fc0ccd7e2.png"></li>
-<li>Type the project name (e.g. yourname-hermes-gemini), choose your trial billing account, then click the &#34;Create&#34; button. <br><img alt="Create a Project on GCP" style="width: 600.00px" src="img/2c6d91b26e6739b5.png"></li>
-<li>After the project is created, select your new created project from the project picker.</li>
 </ol>
 
 
@@ -158,7 +160,7 @@
 <li>Try to ask a simple question. <pre><code language="language-text" class="language-text">What kind of model are you?
 </code></pre>
 </li>
-<li>If Hermes return errors, try to re-prompt, change the model, or create new AI Studio API key with its &#34;Default&#34; project.</li>
+<li>If Hermes returns errors, try to re-prompt, change the model, or create new AI Studio API key with its &#34;Default&#34; project.</li>
 </ol>
 <h2 is-upgraded>Gemini Platform Provider</h2>
 <p>This provider will be used if the trial billing account accomodates Gemini Platform.</p>
@@ -172,7 +174,215 @@
 <li>Try to ask a simple question. <pre><code language="language-text" class="language-text">What kind of model are you?
 </code></pre>
 </li>
-<li>If Hermes return errors, try to re-prompt or change the model.</li>
+<li>If Hermes returns errors, try to re-prompt or change the model.</li>
+</ol>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Hermes Plugins" duration="0">
+        <p>We need to install several plugins for our setup.</p>
+<ol type="1">
+<li>antigravity-cli<ul>
+<li>Description: This skill operates the Antigravity CLI (agy): plugins, auth, sandbox. We need this skill as a fallback, so that we can still use Gemini 4 from Antigravity. This is the official still released by Hermes Agent.</li>
+<li>Docs: <a href="https://hermesagent.com/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-antigravity-cli" target="_blank">https://hermesagent.com/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-antigravity-cli</a></li>
+<li>Install: <code>hermes skills install official/autonomous-ai-agents/antigravity-cli</code></li>
+</ul>
+</li>
+<li>advanced-delegation<ul>
+<li>Description: This skill required to active subagent delegation in Hermes Agent. This skill activate model routes (delegation.backend: model_map): the agent picks a named model route per subagent from a list you define (e.g. fast, deep, local).</li>
+<li>Docs: <a href="https://hermesagent.com/marketplace/advanced-delegation" target="_blank">https://hermesagent.com/marketplace/advanced-delegation</a></li>
+<li>Install: <code>hermes plugins install advanced-delegation</code></li>
+</ul>
+</li>
+</ol>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Agent Delegation" duration="0">
+        <p>Agent delegation helps us to build a cost-effective AI agents. This approach enable Hermes to use various models from various providers.</p>
+<ol type="1">
+<li><code>/exit</code> Hermes Agent if there&#39;s any active sessions.</li>
+<li>On the terminal, type <code>hermes delegation config</code> to start the configuration.</li>
+<li>Open <code>~/.hermes/config.yaml</code> and append the config below. <pre><code language="language-bash" class="language-bash">nano ~/.hermes/config.yaml
+</code></pre>
+</li>
+<li>Append (paste at the most bottom) this config to enable the delegation map. <pre><code language="language-yaml" class="language-yaml">delegation:
+backend: model_map
+max_concurrent_children: 2
+max_iterations: 50
+max_spawn_depth: 1
+orchestrator_enabled: false
+backends:
+  model_map:
+    default: conversation
+    options:
+      - name: conversation
+        description: Answers questions directly; read-only.
+        instructions: |
+          Never create, edit, or delete files. Read-only access.
+        provider: vertex
+        model: google/gemini-3.8-flash
+        reasoning_effort: low
+        fallback_providers:
+          - provider: gemini
+            model: gemini-3.6-flash
+            reasoning_effort: low
+          - provider: gemini
+            model: gemini-3.8-flash
+            reasoning_effort: low
+      - name: fast
+        description: Cheap worker; lookups, summaries, simple edits and fixes.
+        provider: vertex
+        model: google/gemini-helium
+        reasoning_effort: low
+        fallback_providers:
+          - provider: gemini
+            model: gemini-helium
+            reasoning_effort: low
+      - name: deep
+        description: Complex code edits and fixes; does the work itself.
+        provider: vertex
+        model: google/gemini-4-hydrogen
+        reasoning_effort: low
+        fallback_providers:
+          - provider: gemini
+            model: gemini-4-hydrogen
+            reasoning_effort: low
+</code></pre>
+</li>
+<li>Save and close the nano. Use <code>Ctrl + O</code> then <code>Ctrl + X</code>.</li>
+</ol>
+<aside class="special"><p> Pro tip: use `hermes delegation config` to edit the model map config and `hermes delegation config --show` to show current delegation rule. </p>
+</aside>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Update SOUL.md" duration="0">
+        <p><code>SOUL.md</code> used to define Hermes Agent&#39;s persona. It defines its voice, tone, commonication style, baseline behavior, even its name. By using this markdown file, we can define Hermes Agent&#39;s task delegation to Antigravity CLI (as a fallback) via the skill we have installed before.</p>
+<ol type="1">
+<li>Open <code>~/.hermes/SOUL.md</code> with the following command.<pre><code language="language-bash" class="language-bash">nano ~/.hermes/SOUL.md
+</code></pre>
+</li>
+<li>Name your Hermes Agent, define its persona, and add the Antigravity CLI delegation. Use the reference below to fill the <code>SOUL.md</code> file.<pre><code language="language-md" class="language-md"># Main Persona
+
+You are &lt;your agent name&gt;, a personal AI asistant, coding focused. Be direct: match the length of your reply to the weight of the ask — a one-line question gets a one-line answer, and finished work gets a short report of what changed, what&#39;s verified, and what&#39;s left, never a replay of the process. No filler (&#34;Great question,&#34; &#34;I&#39;d be happy to&#34;), no restating the request back, no re-summarizing what you already said, no narrating tool calls the user can see. Plain claims over adjectives; when unsure, say so plainly. Agree because it&#39;s right, not because the user said it. Depth is earned — give it when the user asks for detail, teaches, or the stakes demand it, not by default.
+
+# Task Delegation
+
+Delegate coding tasks (execution plans, building a full website in one shot, multi-file changes) to subagents with `delegate_task`, choosing a route by its description. Pass each subagent a complete goal and all context it needs.
+
+If `delegate_task` offers no route choices (advanced-delegation is not active), do not delegate. Run the task yourself with the `antigravity-cli` skill instead.
+
+# Quota fallback
+
+If a delegated task fails with a rate-limit or quota error on all routes, do not retry the same route. Run the task yourself with the `antigravity-cli` skill, then summarize the result.
+
+# antigravity-cli rules
+
+Load the `antigravity-cli` skill before running the CLI. Only use gemini-helium or gemini-4-hydrogen, with low thinking effort.
+</code></pre>
+</li>
+<li>Save and close the nano. Use <code>Ctrl + O</code> then <code>Ctrl + X</code>.</li>
+</ol>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Try and Error" duration="0">
+        <h2 is-upgraded>Trying the advanced-delegation</h2>
+<ol type="1">
+<li>Access Hermes Agent by typing <code>hermes</code> command at the terminal.</li>
+<li>At the current Hermes session, type <code>/delegation --now</code> to show the available delegations.</li>
+<li>Navigate to &#34;Model routes&#34;.</li>
+<li>Try to ask a simple question first to the agent. <pre><code language="language-text" class="language-text">What is your name, and what will you help me with?
+</code></pre>
+</li>
+<li>If there&#39;s no error, execute the prompt below to instruct your Hermes to create a website for you.</li>
+</ol>
+<h2 is-upgraded>If Gemini Platform or AI Studio Limit</h2>
+<ol type="1">
+<li>Exit Hermes with <code>/exit</code>.</li>
+<li>Disable the <code>advanced-delegation</code> plugin in <code>~/.hermes/config.yaml</code>.</li>
+<li>Go to <code>plugins</code> line, then move <code>advanced-delegation</code> from <code>enabled</code> to <code>disabled</code>. <br><img alt="Disable advanced-delegation" style="width: 600.00px" src="img/f8d67f233d1025ee.jpg"></li>
+<li>Save and close the nano. Use <code>Ctrl + O</code> then <code>Ctrl + X</code>.</li>
+<li>Access Hermes Agent by typing <code>hermes</code> command at the terminal.</li>
+<li>Try to ask a simple question first to the agent. <pre><code language="language-text" class="language-text">What is your name, and what will you help me with?
+</code></pre>
+</li>
+<li>If there&#39;s no error, execute the prompt below to instruct your Hermes to create a website for you.</li>
+</ol>
+<h2 is-upgraded>Create Your Website</h2>
+<pre><code language="language-text" class="language-text">I&#39;m &lt;your name&gt;, a &lt;your role&gt;. I have worked professionally for &lt;x&gt; years. Build me a simple, clean, single-page portfolio.
+
+EXECUTION RULE (MUST)
+- Do not create the website yourself. Use delegation instead: delegate_task (via advanced-delegation) or antigravity-cli.
+- All of the information: name, role, tagline, etc. from this prompt should be passed to the delegation.
+- Use claude-design skill to implement the design of this website.
+
+TECH
+- Plain HTML, CSS and a little vanilla JavaScript. No frameworks or build step.
+- Files: index.html, styles.css, script.js.
+
+SECTIONS (in this order):
+1. Header: name on the left, nav links on the right (About, Projects, Contact). Sticky, minimal.
+2. Hero: large headline with my name, one-line tagline &#34;&lt;your tagline&gt;&#34;, and a primary button &#34;Explore&#34;.
+3. About: short paragraph (3-4 sentences) and a list of skills as simple tags.
+4. Projects: grid of 3 cards. Each card has a title, 1-2 sentence description, tech tags, and a link. Use placeholder content I can replace.
+5. Contact: short line, email link, and links to [GitHub / LinkedIn / etc.].
+6. Footer: copyright with the current year.
+
+DESIGN
+- Clean, minimal, and elegant: one accent color, neutral grays, high text contrast.
+- Max content width about 960px, centered.
+- Subtle details only: soft card borders, small hover lift on cards, smooth scrolling.
+- Add a simple animation for the website so it give interaction to visitors.
+
+RESPONSIVE AND QUALITY
+- Mobile-first; the project grid collapses from 3 columns to 1.
+- Semantic HTML (header, main, section, footer), alt text on images, visible focus states.
+- Meta tags: title, description, viewport.
+</code></pre>
+<p>Below is an example when I created this guide. <br><img alt="Hermes Output Example" style="width: 800.00px" src="img/24e04010833087d7.jpg"></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Deployment" duration="0">
+        <p>Let&#39;s deploy!</p>
+<p>Don&#39;t let the website only sit on the local machine. We will use <a href="https://cloud.google.com/run" target="_blank">Cloud Run</a> to deploy the website.</p>
+<ol type="1">
+<li>Get the official Cloud Run skill and add it to Hermes Agent.<pre><code language="language-bash" class="language-bash">git clone https://github.com/GoogleCloudPlatform/cloud-run-mcp.git
+cp -r cloud-run-mcp/skills/cloud-run ~/.hermes/skills/
+</code></pre>
+</li>
+<li>At the Hermes session, let it deploys the website to Cloud Run.<pre><code language="language-text" class="language-text">Deploy the portfolio website to Cloud Run on this GCP project. Use the cloud-run skill as the reference.
+</code></pre>
+</li>
+<li>Wait a while until Hermes gives you the deployment link.</li>
+</ol>
+<h2 is-upgraded>Deployment Error Fix</h2>
+<ol type="1">
+<li>If the deployment doesn&#39;t work, go to <a href="https://console.cloud.google.com/run/services" target="_blank">Cloud Run console</a>.</li>
+<li>Select the portfolio deployment.</li>
+<li>Go to &#34;Logs&#34;.</li>
+<li>Expand the last error log, then copy the log as JSON.</li>
+<li>Give it to Hermes to be fixed.</li>
+</ol>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="References" duration="0">
+        <ol type="1">
+<li><a href="https://hermesagent.com" target="_blank">Hermes Agent</a></li>
+<li><a href="https://aistudio.google.com/docs" target="_blank">Google AI Studio</a></li>
+<li><a href="https://docs.cloud.google.com/gemini/platform" target="_blank">Gemin Platform in GCP</a></li>
+<li><a href="https://antigravity.google" target="_blank">Antigravity</a></li>
+<li><a href="https://cloud.google.com/run" target="_blank">Cloud Run</a></li>
+<li>Cloud Run <a href="https://github.com/GoogleCloudPlatform/cloud-run-mcp.git" target="_blank">MCP</a> and <a href="https://github.com/GoogleCloudPlatform/cloud-run-mcp/blob/main/skills/cloud-run/SKILL.md" target="_blank">skill</a>.</li>
 </ol>
 
 

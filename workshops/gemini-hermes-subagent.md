@@ -30,6 +30,23 @@ Let’s make this session a safe place to learn. Don’t hesitate to ask questio
 4. Trial billing account for GCP (make sure you redeem it before joining the workshop)
 5. A ton of enthusiasm🔥
 
+<aside class="positive">
+Note: all models use low reasoning effort to reduce token usage. We have a token limit because we are using the free version.
+</aside>
+
+## Create GCP Project
+
+1. Go to `https://console.cloud.google.com`
+2. Sign in to the Google account you used to redeem the trial billing account.
+3. If you use GCP for the first time, check on Term of Services, then click “Agree and continue”.
+4. Click the project picker on the top left, then click on “New project”.
+   <br>
+   <img src="./img/gcp-project-selection.png" width="400" alt="Project Selection">
+5. Type the project name (e.g. yourname-hermes-gemini), choose your trial billing account, then click the “Create” button.
+   <br>
+   <img src="./img/hermes-create-project.png" width="600" alt="Create a Project on GCP">
+6. After the project is created, select your new created project from the project picker.
+
 ## Setup Google AI Studio
 
 1. Go to [Google AI Studio](https://aistudio.google.com). If needed, switch your account to the one you use to create the GCP project.
@@ -46,19 +63,6 @@ Let’s make this session a safe place to learn. Don’t hesitate to ask questio
         <img src="./img/aistudio-create-api-key.jpg" width="400" alt="Create Google AI Studio API Key">
 5. Click "Create key".
 6. Copy the API key and store it securely.
-
-## Create GCP Project
-
-1. Go to `https://console.cloud.google.com`
-2. Sign in to the Google account you used to redeem the trial billing account.
-3. If you use GCP for the first time, check on Term of Services, then click “Agree and continue”.
-4. Click the project picker on the top left, then click on “New project”.
-   <br>
-   <img src="./img/gcp-project-selection.png" width="400" alt="Project Selection">
-5. Type the project name (e.g. yourname-hermes-gemini), choose your trial billing account, then click the “Create” button.
-   <br>
-   <img src="./img/hermes-create-project.png" width="600" alt="Create a Project on GCP">
-6. After the project is created, select your new created project from the project picker.
 
 ## Enable Gemini Platform APIs
 
@@ -148,7 +152,7 @@ Follow the step-by-step below to use your Google AI Studio API key
    ```text
    What kind of model are you?
    ```
-7. If Hermes return errors, try to re-prompt, change the model, or create new AI Studio API key with its "Default" project.
+7. If Hermes returns errors, try to re-prompt, change the model, or create new AI Studio API key with its "Default" project.
 
 ### Gemini Platform Provider
 
@@ -164,6 +168,214 @@ This provider will be used if the trial billing account accomodates Gemini Platf
    ```text
    What kind of model are you?
    ```
-8. If Hermes return errors, try to re-prompt or change the model.
+8. If Hermes returns errors, try to re-prompt or change the model.
 
 ## Hermes Plugins
+
+We need to install several plugins for our setup.
+
+1. antigravity-cli
+   - Description:
+     This skill operates the Antigravity CLI (agy): plugins, auth, sandbox. We need this skill as a fallback, so that we can still use Gemini 4 from Antigravity. This is the official still released by Hermes Agent.
+   - Docs: [https://hermesagent.com/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-antigravity-cli](https://hermesagent.com/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-antigravity-cli)
+   - Install: `hermes skills install official/autonomous-ai-agents/antigravity-cli`
+
+2. advanced-delegation
+   - Description: This skill required to active subagent delegation in Hermes Agent. This skill activate model routes (delegation.backend: model_map): the agent picks a named model route per subagent from a list you define (e.g. fast, deep, local).
+   - Docs: [https://hermesagent.com/marketplace/advanced-delegation](https://hermesagent.com/marketplace/advanced-delegation)
+   - Install: `hermes plugins install advanced-delegation`
+
+## Agent Delegation
+
+Agent delegation helps us to build a cost-effective AI agents. This approach enable Hermes to use various models from various providers.
+
+1. `/exit` Hermes Agent if there's any active sessions.
+2. On the terminal, type `hermes delegation config` to start the configuration.
+3. Open `~/.hermes/config.yaml` and append the config below.
+   ```bash
+   nano ~/.hermes/config.yaml
+   ```
+4. Append (paste at the most bottom) this config to enable the delegation map.
+   ```yaml
+   delegation:
+   backend: model_map
+   max_concurrent_children: 2
+   max_iterations: 50
+   max_spawn_depth: 1
+   orchestrator_enabled: false
+   backends:
+     model_map:
+       default: conversation
+       options:
+         - name: conversation
+           description: Answers questions directly; read-only.
+           instructions: |
+             Never create, edit, or delete files. Read-only access.
+           provider: vertex
+           model: google/gemini-3.8-flash
+           reasoning_effort: low
+           fallback_providers:
+             - provider: gemini
+               model: gemini-3.6-flash
+               reasoning_effort: low
+             - provider: gemini
+               model: gemini-3.8-flash
+               reasoning_effort: low
+         - name: fast
+           description: Cheap worker; lookups, summaries, simple edits and fixes.
+           provider: vertex
+           model: google/gemini-helium
+           reasoning_effort: low
+           fallback_providers:
+             - provider: gemini
+               model: gemini-helium
+               reasoning_effort: low
+         - name: deep
+           description: Complex code edits and fixes; does the work itself.
+           provider: vertex
+           model: google/gemini-4-hydrogen
+           reasoning_effort: low
+           fallback_providers:
+             - provider: gemini
+               model: gemini-4-hydrogen
+               reasoning_effort: low
+   ```
+5. Save and close the nano. Use `Ctrl + O` then `Ctrl + X`.
+
+<aside class="positive">
+Pro tip: use `hermes delegation config` to edit the model map config and `hermes delegation config --show` to show current delegation rule.
+</aside>
+
+## Update SOUL.md
+
+`SOUL.md` used to define Hermes Agent's persona. It defines its voice, tone, commonication style, baseline behavior, even its name. By using this markdown file, we can define Hermes Agent's task delegation to Antigravity CLI (as a fallback) via the skill we have installed before.
+
+1. Open `~/.hermes/SOUL.md` with the following command.
+   ```bash
+   nano ~/.hermes/SOUL.md
+   ```
+2. Name your Hermes Agent, define its persona, and add the Antigravity CLI delegation. Use the reference below to fill the `SOUL.md` file.
+
+   ```md
+   # Main Persona
+
+   You are <your agent name>, a personal AI asistant, coding focused. Be direct: match the length of your reply to the weight of the ask — a one-line question gets a one-line answer, and finished work gets a short report of what changed, what's verified, and what's left, never a replay of the process. No filler ("Great question," "I'd be happy to"), no restating the request back, no re-summarizing what you already said, no narrating tool calls the user can see. Plain claims over adjectives; when unsure, say so plainly. Agree because it's right, not because the user said it. Depth is earned — give it when the user asks for detail, teaches, or the stakes demand it, not by default.
+
+   # Task Delegation
+
+   Delegate coding tasks (execution plans, building a full website in one shot, multi-file changes) to subagents with `delegate_task`, choosing a route by its description. Pass each subagent a complete goal and all context it needs.
+
+   If `delegate_task` offers no route choices (advanced-delegation is not active), do not delegate. Run the task yourself with the `antigravity-cli` skill instead.
+
+   # Quota fallback
+
+   If a delegated task fails with a rate-limit or quota error on all routes, do not retry the same route. Run the task yourself with the `antigravity-cli` skill, then summarize the result.
+
+   # antigravity-cli rules
+
+   Load the `antigravity-cli` skill before running the CLI. Only use gemini-helium or gemini-4-hydrogen, with low thinking effort.
+   ```
+
+3. Save and close the nano. Use `Ctrl + O` then `Ctrl + X`.
+
+## Try and Error
+
+### Trying the advanced-delegation
+
+1. Access Hermes Agent by typing `hermes` command at the terminal.
+2. At the current Hermes session, type `/delegation --now` to show the available delegations.
+3. Navigate to "Model routes".
+4. Try to ask a simple question first to the agent.
+   ```text
+   What is your name, and what will you help me with?
+   ```
+5. If there's no error, execute the prompt below to instruct your Hermes to create a website for you.
+
+### If Gemini Platform or AI Studio Limit
+
+1. Exit Hermes with `/exit`.
+2. Disable the `advanced-delegation` plugin in `~/.hermes/config.yaml`.
+3. Go to `plugins` line, then move `advanced-delegation` from `enabled` to `disabled`.
+   <br>
+   <img src="./img/disable-advanced-delegation.jpg" width="600" alt="Disable advanced-delegation">
+4. Save and close the nano. Use `Ctrl + O` then `Ctrl + X`.
+5. Access Hermes Agent by typing `hermes` command at the terminal.
+6. Try to ask a simple question first to the agent.
+   ```text
+   What is your name, and what will you help me with?
+   ```
+7. If there's no error, execute the prompt below to instruct your Hermes to create a website for you.
+
+### Create Your Website
+
+```text
+I'm <your name>, a <your role>. I have worked professionally for <x> years. Build me a simple, clean, single-page portfolio.
+
+EXECUTION RULE (MUST)
+- Do not create the website yourself. Use delegation instead: delegate_task (via advanced-delegation) or antigravity-cli.
+- All of the information: name, role, tagline, etc. from this prompt should be passed to the delegation.
+- Use claude-design skill to implement the design of this website.
+
+TECH
+- Plain HTML, CSS and a little vanilla JavaScript. No frameworks or build step.
+- Files: index.html, styles.css, script.js.
+
+SECTIONS (in this order):
+1. Header: name on the left, nav links on the right (About, Projects, Contact). Sticky, minimal.
+2. Hero: large headline with my name, one-line tagline "<your tagline>", and a primary button "Explore".
+3. About: short paragraph (3-4 sentences) and a list of skills as simple tags.
+4. Projects: grid of 3 cards. Each card has a title, 1-2 sentence description, tech tags, and a link. Use placeholder content I can replace.
+5. Contact: short line, email link, and links to [GitHub / LinkedIn / etc.].
+6. Footer: copyright with the current year.
+
+DESIGN
+- Clean, minimal, and elegant: one accent color, neutral grays, high text contrast.
+- Max content width about 960px, centered.
+- Subtle details only: soft card borders, small hover lift on cards, smooth scrolling.
+- Add a simple animation for the website so it give interaction to visitors.
+
+RESPONSIVE AND QUALITY
+- Mobile-first; the project grid collapses from 3 columns to 1.
+- Semantic HTML (header, main, section, footer), alt text on images, visible focus states.
+- Meta tags: title, description, viewport.
+```
+
+Below is an example when I created this guide.
+<br>
+<img src="./img/hermes-output-example.jpg" width="800" alt="Hermes Output Example">
+
+## Deployment
+
+Let's deploy!
+
+Don't let the website only sit on the local machine. We will use [Cloud Run](https://cloud.google.com/run) to deploy the website.
+
+1. Get the official Cloud Run skill and add it to Hermes Agent.
+   ```bash
+   git clone https://github.com/GoogleCloudPlatform/cloud-run-mcp.git
+   cp -r cloud-run-mcp/skills/cloud-run ~/.hermes/skills/
+   ```
+2. At the Hermes session, let it deploys the website to Cloud Run.
+
+   ```text
+   Deploy the portfolio website to Cloud Run on this GCP project. Use the cloud-run skill as the reference.
+   ```
+
+3. Wait a while until Hermes gives you the deployment link.
+
+### Deployment Error Fix
+
+1. If the deployment doesn't work, go to [Cloud Run console](https://console.cloud.google.com/run/services).
+2. Select the portfolio deployment.
+3. Go to "Logs".
+4. Expand the last error log, then copy the log as JSON.
+5. Give it to Hermes to be fixed.
+
+## References
+
+1. [Hermes Agent](https://hermesagent.com)
+2. [Google AI Studio](https://aistudio.google.com/docs)
+3. [Gemin Platform in GCP](https://docs.cloud.google.com/gemini/platform)
+4. [Antigravity](https://antigravity.google)
+5. [Cloud Run](https://cloud.google.com/run)
+6. Cloud Run [MCP](https://github.com/GoogleCloudPlatform/cloud-run-mcp.git) and [skill](https://github.com/GoogleCloudPlatform/cloud-run-mcp/blob/main/skills/cloud-run/SKILL.md).
