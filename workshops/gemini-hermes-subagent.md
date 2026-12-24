@@ -190,12 +190,11 @@ We need to install several plugins for our setup.
 Subgent delegation helps us build a cost-effective AI agent. This approach enables Hermes to use various models from various providers.
 
 1. `/exit` Hermes Agent if there are any active sessions.
-2. On the terminal, type `hermes delegation config` to start the configuration.
-3. Open `~/.hermes/config.yaml` and append the config below.
+2. Open `~/.hermes/config.yaml` and append the config below.
    ```bash
    nano ~/.hermes/config.yaml
    ```
-4. Append (paste at the most bottom) this config to enable the delegation map.
+3. Append (paste at the most bottom) this config to enable the delegation map.
    ```yaml
    delegation:
      backend: model_map
@@ -240,7 +239,7 @@ Subgent delegation helps us build a cost-effective AI agent. This approach enabl
                  model: gemini-4-hydrogen
                  reasoning_effort: low
    ```
-5. Save and close nano. Use `Ctrl + O` then `Ctrl + X`.
+4. Save and close nano. Use `Ctrl + O` then `Ctrl + X`.
 
 <aside class="positive">
 Pro tip: use `hermes delegation config` to edit the model map config and `hermes delegation config --show` to show current delegation rule.
