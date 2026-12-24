@@ -348,7 +348,7 @@ RESPONSIVE AND QUALITY
 ```
 
 <aside class="positive">
-Note: If hermes does not automatically delegate its task to antigravity-cli, tell it to explicitly use the antigravity-cli, e.g. "Review the generated portfolio using antigravity-cli".
+Note: If Hermes does not automatically delegate its task to antigravity-cli, tell it explicitly to use the antigravity-cli, e.g. "Review the generated portfolio using antigravity-cli".
 </aside>
 
 Below is an example when I created this guide.
