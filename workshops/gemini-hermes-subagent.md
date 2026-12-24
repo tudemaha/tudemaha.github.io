@@ -149,7 +149,7 @@ Follow the step-by-step below to use your Google AI Studio API key
 4. Improve Hermes: No thanks.
 5. Type `hermes` on the terminal.
 6. Try to ask a simple question.
-   ```text
+   ```txt
    What kind of model are you?
    ```
 7. If Hermes returns errors, try to re-prompt, change the model, or create new AI Studio API key with its "Default" project.
@@ -165,7 +165,7 @@ This provider will be used if the trial billing account accommodates Gemini Plat
 5. Use **google/gemini-3.8-flash** with **low** effort as the model.
 6. Type `hermes` on the terminal.
 7. Try to ask a simple question.
-   ```text
+   ```txt
    What kind of model are you?
    ```
 8. If Hermes returns errors, try to re-prompt or change the model.
@@ -285,7 +285,7 @@ Pro tip: use `hermes delegation config` to edit the model map config and `hermes
 2. At the current Hermes session, type `/delegation --now` to show the available delegations.
 3. Navigate to "Model routes".
 4. Try to ask a simple question first to the agent.
-   ```text
+   ```txt
    What is your name, and what will you help me with?
    ```
 5. If there's no error, execute the prompt below to instruct your Hermes to create a website for you.
@@ -308,14 +308,14 @@ Pro tip: use `hermes delegation config` to edit the model map config and `hermes
    ```
 7. Access Hermes Agent by typing `hermes` command at the terminal.
 8. Try to ask a simple question first to the agent.
-   ```text
+   ```txt
    What is your name, and what will you help me with?
    ```
 9. If there's no error, execute the prompt below to instruct your Hermes to create a website for you.
 
 ### Create Your Website
 
-```text
+```txt
 I'm <your name>, a <your role>. I have worked professionally for <x> years. Build me a simple, clean, single-page portfolio.
 
 EXECUTION RULE (MUST)
@@ -351,6 +351,16 @@ RESPONSIVE AND QUALITY
 Note: If Hermes does not automatically delegate its task to antigravity-cli, tell it explicitly to use the antigravity-cli, e.g. "Review the generated portfolio using antigravity-cli".
 </aside>
 
+### Preview the Portfolio
+
+1. Ask Hermes to start the web preview to port 8080.
+
+   ```txt
+   Start web preview for the portfolio created at port 8080
+   ```
+
+2. Open the Web Preview (<img src="./img/preview-button.jpg" width="30" alt="Web Preview Icon">) button, then select "View on port 8080".
+
 Below is an example when I created this guide.
 <br>
 <img src="./img/hermes-output-example.jpg" width="800" alt="Hermes Output Example">
@@ -368,7 +378,7 @@ Don't let the website only sit on the local machine. We will use [Cloud Run](htt
    ```
 2. At the Hermes session, let it deploy the website to Cloud Run.
 
-   ```text
+   ```txt
    Deploy the portfolio website to Cloud Run on this GCP project. Use the cloud-run skill as the reference.
    ```
 

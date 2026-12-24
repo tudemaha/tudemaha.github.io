@@ -157,7 +157,7 @@
 <li>Start with everything disabled.</li>
 <li>Improve Hermes: No thanks.</li>
 <li>Type <code>hermes</code> on the terminal.</li>
-<li>Try to ask a simple question. <pre><code language="language-text" class="language-text">What kind of model are you?
+<li>Try to ask a simple question. <pre><code language="language-txt" class="language-txt">What kind of model are you?
 </code></pre>
 </li>
 <li>If Hermes returns errors, try to re-prompt, change the model, or create new AI Studio API key with its &#34;Default&#34; project.</li>
@@ -171,7 +171,7 @@
 <li>Vertex region set to <strong>global</strong>.</li>
 <li>Use <strong>google/gemini-3.8-flash</strong> with <strong>low</strong> effort as the model.</li>
 <li>Type <code>hermes</code> on the terminal.</li>
-<li>Try to ask a simple question. <pre><code language="language-text" class="language-text">What kind of model are you?
+<li>Try to ask a simple question. <pre><code language="language-txt" class="language-txt">What kind of model are you?
 </code></pre>
 </li>
 <li>If Hermes returns errors, try to re-prompt or change the model.</li>
@@ -296,7 +296,7 @@ Load the `antigravity-cli` skill before running the CLI. Only use gemini-helium 
 <li>Access Hermes Agent by typing <code>hermes</code> command at the terminal.</li>
 <li>At the current Hermes session, type <code>/delegation --now</code> to show the available delegations.</li>
 <li>Navigate to &#34;Model routes&#34;.</li>
-<li>Try to ask a simple question first to the agent. <pre><code language="language-text" class="language-text">What is your name, and what will you help me with?
+<li>Try to ask a simple question first to the agent. <pre><code language="language-txt" class="language-txt">What is your name, and what will you help me with?
 </code></pre>
 </li>
 <li>If there&#39;s no error, execute the prompt below to instruct your Hermes to create a website for you.</li>
@@ -314,13 +314,13 @@ Load the `antigravity-cli` skill before running the CLI. Only use gemini-helium 
 </code></pre>
 </li>
 <li>Access Hermes Agent by typing <code>hermes</code> command at the terminal.</li>
-<li>Try to ask a simple question first to the agent. <pre><code language="language-text" class="language-text">What is your name, and what will you help me with?
+<li>Try to ask a simple question first to the agent. <pre><code language="language-txt" class="language-txt">What is your name, and what will you help me with?
 </code></pre>
 </li>
 <li>If there&#39;s no error, execute the prompt below to instruct your Hermes to create a website for you.</li>
 </ol>
 <h2 is-upgraded>Create Your Website</h2>
-<pre><code language="language-text" class="language-text">I&#39;m &lt;your name&gt;, a &lt;your role&gt;. I have worked professionally for &lt;x&gt; years. Build me a simple, clean, single-page portfolio.
+<pre><code language="language-txt" class="language-txt">I&#39;m &lt;your name&gt;, a &lt;your role&gt;. I have worked professionally for &lt;x&gt; years. Build me a simple, clean, single-page portfolio.
 
 EXECUTION RULE (MUST)
 - Do not create the website yourself. Use delegation instead: delegate_task (via advanced-delegation) or antigravity-cli.
@@ -352,6 +352,13 @@ RESPONSIVE AND QUALITY
 </code></pre>
 <aside class="special"><p> Note: If Hermes does not automatically delegate its task to antigravity-cli, tell it explicitly to use the antigravity-cli, e.g. &#34;Review the generated portfolio using antigravity-cli&#34;. </p>
 </aside>
+<h2 is-upgraded>Preview the Portfolio</h2>
+<ol type="1">
+<li>Ask Hermes to start the web preview to port 8080.<pre><code language="language-txt" class="language-txt">Start web preview for the portfolio created at port 8080
+</code></pre>
+</li>
+<li>Open the Web Preview (<img alt="Web Preview Icon" style="width: 30.00px" src="img/628c0a407c372bfd.jpg">) button, then select &#34;View on port 8080&#34;.</li>
+</ol>
 <p>Below is an example when I created this guide. <br><img alt="Hermes Output Example" style="width: 800.00px" src="img/24e04010833087d7.jpg"></p>
 
 
@@ -365,7 +372,7 @@ RESPONSIVE AND QUALITY
 cp -r cloud-run-mcp/skills/cloud-run ~/.hermes/skills/
 </code></pre>
 </li>
-<li>At the Hermes session, let it deploy the website to Cloud Run.<pre><code language="language-text" class="language-text">Deploy the portfolio website to Cloud Run on this GCP project. Use the cloud-run skill as the reference.
+<li>At the Hermes session, let it deploy the website to Cloud Run.<pre><code language="language-txt" class="language-txt">Deploy the portfolio website to Cloud Run on this GCP project. Use the cloud-run skill as the reference.
 </code></pre>
 </li>
 <li>Wait a while until Hermes gives you the deployment link.</li>
