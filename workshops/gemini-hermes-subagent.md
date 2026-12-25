@@ -239,7 +239,11 @@ Subgent delegation helps us build a cost-effective AI agent. This approach enabl
                  model: gemini-4-hydrogen
                  reasoning_effort: low
    ```
-4. Save and close nano. Use `Ctrl + O` then `Ctrl + X`.
+4. Save and close nano. Use `Ctrl + O`, `Enter`, then `Ctrl + X`.
+5. Check the config before start Hermes. Fix it if there's any errors.
+   ```bash
+   hermes doctor
+   ```
 
 <aside class="positive">
 Pro tip: use `hermes delegation config` to edit the model map config and `hermes delegation config --show` to show current delegation rule.
@@ -275,7 +279,7 @@ Pro tip: use `hermes delegation config` to edit the model map config and `hermes
    Load the `antigravity-cli` skill before running the CLI. Only use gemini-helium or gemini-4-hydrogen, with low thinking effort.
    ```
 
-3. Save and close nano. Use `Ctrl + O` then `Ctrl + X`.
+3. Save and close nano. Use `Ctrl + O`, `Enter, then `Ctrl + X`.
 
 ## Trial and Error
 
@@ -300,18 +304,22 @@ Pro tip: use `hermes delegation config` to edit the model map config and `hermes
 3. Go to `plugins` line, then move `advanced-delegation` from `enabled` to `disabled`.
    <br>
    <img src="./img/disable-advanced-delegation.jpg" width="600" alt="Disable advanced-delegation">
-4. Save and close nano. Use `Ctrl + O` then `Ctrl + X`.
-5. Create a new Google AI Studio API key **from a different project**.
-6. Change your API key to the new one. You can also select a different model, e.g. gemini-3.6-flash or gemini-3.5-flash-lite.
+4. Save and close nano. Use `Ctrl + O`, `Enter`, then `Ctrl + X`.
+5. Check the config before start Hermes. Fix it if there's any errors.
+   ```bash
+   hermes doctor
+   ```
+6. Create a new Google AI Studio API key **from a different project**.
+7. Change your API key to the new one. You can also select a different model, e.g. gemini-3.6-flash or gemini-3.5-flash-lite.
    ```bash
    hermes model  # then follow the following instruction
    ```
-7. Access Hermes Agent by typing `hermes` command at the terminal.
-8. Try to ask a simple question first to the agent.
+8. Access Hermes Agent by typing `hermes` command at the terminal.
+9. Try to ask a simple question first to the agent.
    ```txt
    What is your name, and what will you help me with?
    ```
-9. If there's no error, execute the prompt below to instruct your Hermes to create a website for you.
+10. If there's no error, execute the prompt below to instruct your Hermes to create a website for you.
 
 ### Create Your Website
 
